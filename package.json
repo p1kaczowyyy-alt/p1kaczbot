@@ -11,7 +11,7 @@
   "engines": { "node": ">=20.11.0" },
   "dependencies": {
     "better-sqlite3": "^11.8.1",
-    "connect-sqlite3": "^0.9.ไ",
+    "connect-sqlite3": "^0.9.13",
     "discord.js": "^14.19.3",
     "dotenv": "^16.4.7",
     "ejs": "^3.1.10",
