@@ -122,12 +122,16 @@ client.on(Events.InteractionCreate, async interaction => {
       if (!isManager(interaction)) return interaction.reply({ content: "Potrzebujesz uprawnienia **Zarządzanie serwerem**.", ephemeral: true });
       if (interaction.commandName === "ticket-panel") {
         const settings = getSettings(interaction.guild.id);
+        const configuredChannel = settings.ticketPanelChannelId
+          ? await interaction.guild.channels.fetch(settings.ticketPanelChannelId).catch(() => null)
+          : null;
+        const targetChannel = configuredChannel?.isTextBased() && configuredChannel.send ? configuredChannel : interaction.channel;
         const embed = new EmbedBuilder().setColor(safeColor(settings.embedDefaultColor)).setTitle("🎫 Centrum pomocy")
           .setDescription(settings.ticketMessage || "Kliknij przycisk, aby utworzyć prywatny ticket.")
           .setFooter({ text: interaction.guild.name });
         const row = new ActionRowBuilder().addComponents(new ButtonBuilder().setCustomId(ticketButtonId).setLabel("Utwórz ticket").setEmoji("🎫").setStyle(ButtonStyle.Primary));
-        await interaction.channel.send({ embeds: [embed], components: [row] });
-        return interaction.reply({ content: "Panel ticketów został wysłany.", ephemeral: true });
+        await targetChannel.send({ embeds: [embed], components: [row] });
+        return interaction.reply({ content: `Panel ticketów został wysłany na kanał ${targetChannel}.`, ephemeral: true });
       }
       if (interaction.commandName === "giveaway") {
         const prize = interaction.options.getString("nagroda", true);
