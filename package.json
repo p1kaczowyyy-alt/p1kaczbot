@@ -1,0 +1,23 @@
+{
+  "name": "p1kaczbot",
+  "version": "1.0.0",
+  "description": "Discord bot with tickets, giveaways, embeds, autorole, invite logger and web dashboard.",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "deploy": "node src/deploy-commands.js",
+    "check": "node --check src/index.js && node --check src/dashboard.js && node --check src/db.js && node --check src/deploy-commands.js"
+  },
+  "engines": { "node": ">=20.11.0" },
+  "dependencies": {
+    "better-sqlite3": "^11.8.1",
+    "connect-sqlite3": "^0.9.ไ",
+    "discord.js": "^14.19.3",
+    "dotenv": "^16.4.7",
+    "ejs": "^3.1.10",
+    "express": "^4.21.2",
+    "express-session": "^1.18.1",
+    "passport": "^0.7.0",
+    "passport-discord": "^0.1.4"
+  }
+}
